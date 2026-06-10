@@ -26,9 +26,28 @@ hide / mis-handle the resolution list for virtual displays.
 ## Requirements
 
 - Apple Silicon Mac (arm64), macOS 13+.
-- Xcode Command Line Tools (`xcode-select --install`). Full Xcode not required.
+- (Building only) Xcode Command Line Tools (`xcode-select --install`). Full Xcode not required.
 
-## Build & install
+## Download (prebuilt, no source needed)
+
+Grab the latest `.zip` from the [Releases page](../../releases), then:
+
+1. Unzip and move **DeskPad iPhone.app** to `/Applications`.
+2. The app is ad-hoc signed (not notarized), so macOS Gatekeeper will block it
+   on first run. Clear the quarantine flag once:
+
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/DeskPad iPhone.app"
+   ```
+
+   (Alternatively: right-click the app → **Open** → **Open**.)
+3. Launch it, then grant **Screen Recording** permission
+   (`System Settings → Privacy & Security → Screen Recording`), and quit &
+   reopen. The mirror window stays blank until this is granted.
+
+> Apple Silicon (arm64) only. Use the switcher below to pick a resolution.
+
+## Build & install (from source)
 
 ```bash
 bash build.sh      # 编译成 build/DeskPad.app（首次会自动拉取 ReSwift 依赖）
