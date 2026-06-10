@@ -1,0 +1,7 @@
+build/
+ReSwiftSrc/
+setres
+*.txt
+.DS_Store
+xcuserdata/
+*.xcuserstate
